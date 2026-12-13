@@ -1,21 +1,23 @@
+
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { prompt } = await request.json();
+    const inputs = await request.json();
 
-    if (!prompt || typeof prompt !== "string") {
+    if (!inputs.topic?.trim()) {
       return NextResponse.json(
-        { error: "لطفاً موضوع یا درخواستت رو وارد کن." },
+        { error: "موضوع محتوا را وارد کن." },
         { status: 400 }
       );
     }
 
-    const apiKey = process.env.HUGGINGFACE_API_KEY;
+    const apiKey = process.env.HF_TOKEN;
+    const model = process.env.HF_MODEL_ID;
 
-    if (!apiKey) {
+    if (!apiKey || !model) {
       return NextResponse.json(
-        { error: "کلید هوش مصنوعی تنظیم نشده است." },
+        { error: "تنظیمات Hugging Face کامل نیست." },
         { status: 500 }
       );
     }
@@ -29,19 +31,23 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "Qwen/Qwen2.5-7B-Instruct:fastest",
+          model,
           messages: [
             {
               role: "system",
               content:
-                "تو دستیار خلاق دورووا هستی. پاسخ‌هایت فارسی، کاربردی، خلاقانه و منظم باشند.",
+                "تو دستیار خلاق DOROVA هستی. فقط خروجی JSON معتبر با کلید ideas تولید کن. پاسخ فارسی باشد. هر ایده شامل title, category, description, hook, script, scenes, voiceover, caption, cta, hashtags, cover, audio, alternatives باشد."
             },
             {
               role: "user",
-              content: prompt,
+              content: `برای این مشخصات ${inputs.count} ایده تولید کن:
+${JSON.stringify(inputs)}
+
+خروجی فقط JSON باشد و ساختار آن این باشد:
+{"ideas":[{"title":"","category":"","description":"","hook":"","script":"","scenes":[],"voiceover":"","caption":"","cta":"","hashtags":[],"cover":"","audio":"","alternatives":[]}]}`,
             },
           ],
-          max_tokens: 1000,
+          max_tokens: 2500,
           temperature: 0.8,
         }),
       }
@@ -56,12 +62,32 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = data.choices?.[0]?.message?.content;
+    const content = data.choices?.[0]?.message?.content;
 
-    return NextResponse.json({ result });
-  } catch {
+    if (!content) {
+      throw new Error("مدل خروجی خالی برگرداند.");
+    }
+
+    const cleaned = content
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
+
+    const parsed = JSON.parse(cleaned);
+
+    return NextResponse.json({
+      ideas: parsed.ideas,
+      model,
+    });
+
+  } catch (error) {
     return NextResponse.json(
-      { error: "مشکلی در پردازش درخواست پیش آمد." },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "خطای ناشناخته رخ داد.",
+      },
       { status: 500 }
     );
   }
