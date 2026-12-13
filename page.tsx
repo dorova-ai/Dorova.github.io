@@ -1,0 +1,236 @@
+ "use client";
+
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+
+type Idea = {
+  title: string;
+  category: string;
+  description: string;
+  hook: string;
+  script: string;
+  scenes: string[];
+  voiceover: string;
+  caption: string;
+  cta: string;
+  hashtags: string[];
+  cover: string;
+  audio: string;
+  alternatives: string[];
+};
+
+type Inputs = {
+  category: string; topic: string; platform: string; format: string;
+  count: number; goal: string; audience: string; tone: string;
+  brand: string; notes: string;
+};
+
+const categories = ["همه حوزه‌ها","زیبایی و مراقبت پوست","پزشکی و سلامت","آموزش و یادگیری","تکنولوژی و هوش مصنوعی","سرگرمی و طنز","آشپزی و غذا","فشن و استایل","ورزش و تناسب اندام","کسب‌وکار و کارآفرینی","روان‌شناسی و سبک زندگی","گردشگری و سفر","مالی و ترید","هنر و طراحی","کتاب و فرهنگ","کودک و خانواده","خودرو و حمل‌ونقل"];
+const formats = ["پیشنهاد ترکیبی","ریلز / ویدیوی کوتاه","پست اسلایدی","استوری","پست تک‌اسلایدی","ویدیوی آموزشی"];
+const initial: Inputs = { category: categories[0], topic: "", platform: "اینستاگرام", format: formats[0], count: 3, goal: "افزایش تعامل و کامنت", audience: "", tone: "خلاقانه و ترند", brand: "", notes: "" };
+
+function safeText(value: unknown, fallback = "—"): string {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((x): x is string => typeof x === "string") : [];
+}
+function normalizeIdeas(raw: unknown, category: string): Idea[] {
+  const arr = Array.isArray(raw) ? raw : [];
+  return arr.map((item: any, i): Idea => ({
+    title: safeText(item?.title, `ایده ${i + 1}`),
+    category: safeText(item?.category, category),
+    description: safeText(item?.description ?? item?.idea),
+    hook: safeText(item?.hook),
+    script: safeText(item?.script ?? item?.scenario),
+    scenes: asStringArray(item?.scenes ?? item?.sceneSuggestions),
+    voiceover: safeText(item?.voiceover),
+    caption: safeText(item?.caption),
+    cta: safeText(item?.cta),
+    hashtags: asStringArray(item?.hashtags),
+    cover: safeText(item?.cover),
+    audio: safeText(item?.audio),
+    alternatives: asStringArray(item?.alternativeTitles ?? item?.alternatives),
+  }));
+}
+
+export default function Home() {
+  const [inputs, setInputs] = useState<Inputs>(initial);
+  const [ideas, setIdeas] = useState<Idea[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [saved, setSaved] = useState<any[]>([]);
+  const [authBusy, setAuthBusy] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setUserEmail(data.session?.user.email ?? null));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user.email ?? null);
+      if (!session) setSaved([]);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!supabase || !userEmail) return;
+    loadSaved();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userEmail]);
+
+  const update = (key: keyof Inputs, value: string | number) => setInputs(prev => ({ ...prev, [key]: value }));
+
+  async function loadSaved() {
+    if (!supabase) return;
+    const { data, error } = await supabase.from("saved_ideas").select("id, title, payload, created_at").order("created_at", { ascending: false }).limit(30);
+    if (error) { setMessage("دریافت ایده‌های ذخیره‌شده انجام نشد: " + error.message); return; }
+    setSaved(data ?? []);
+  }
+
+  async function handleAuth(mode: "signin" | "signup") {
+    if (!supabase) return;
+    if (!email.trim() || password.length < 8) { setMessage("ایمیل را وارد کن و رمز عبور حداقل ۸ کاراکتری انتخاب کن."); return; }
+    setAuthBusy(true); setMessage("");
+    const result = mode === "signup"
+      ? await supabase.auth.signUp({ email: email.trim(), password })
+      : await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setAuthBusy(false);
+    if (result.error) setMessage(result.error.message);
+    else setMessage(mode === "signup" ? "اگر تأیید ایمیل در Supabase فعال باشد، لینک تأیید برایت ارسال می‌شود." : "با موفقیت وارد شدی.");
+  }
+
+  async function logout() {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    setMessage(error ? error.message : "از حساب خارج شدی.");
+  }
+
+  async function generate(e: FormEvent) {
+    e.preventDefault();
+    if (!inputs.topic.trim()) { setMessage("موضوع محتوا را وارد کن تا مدل خروجی دقیق‌تری بسازد."); return; }
+    setBusy(true); setMessage("در حال ارسال درخواست به مدل هوش مصنوعی…"); setIdeas([]);
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(inputs),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "تولید محتوا ناموفق بود.");
+      const normalized = normalizeIdeas(data.ideas, inputs.category);
+      if (!normalized.length) throw new Error("مدل خروجی قابل‌خواندن تولید نکرد. دوباره تلاش کن.");
+      setIdeas(normalized);
+      setMessage(`✦ ${normalized.length} ایده با مدل ${data.model || "هوش مصنوعی"} تولید شد.`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "خطای ناشناخته رخ داد.");
+    } finally { setBusy(false); }
+  }
+
+  async function saveIdea(idea: Idea) {
+    if (!supabase || !userEmail) { setMessage("برای ذخیره آنلاین، ابتدا وارد حساب کاربری شو و Supabase را تنظیم کن."); return; }
+    const { error } = await supabase.from("saved_ideas").insert({ title: idea.title, payload: idea });
+    if (error) setMessage("ذخیره انجام نشد: " + error.message);
+    else { setMessage("ایده در حساب کاربری ذخیره شد."); loadSaved(); }
+  }
+
+  async function deleteSaved(id: string) {
+    if (!supabase) return;
+    const { error } = await supabase.from("saved_ideas").delete().eq("id", id);
+    if (error) setMessage("حذف انجام نشد: " + error.message);
+    else { setMessage("ایده حذف شد."); loadSaved(); }
+  }
+
+  async function copyIdea(idea: Idea) {
+    const text = [
+      idea.title, `ایده: ${idea.description}`, `هوک: ${idea.hook}`, `سناریو: ${idea.script}`,
+      `گویندگی: ${idea.voiceover}`, `کپشن: ${idea.caption}`, `CTA: ${idea.cta}`,
+      `هشتگ‌ها: ${idea.hashtags.join(" ")}`, `کاور: ${idea.cover}`, `صوت: ${idea.audio}`,
+    ].join("\n\n");
+    try { await navigator.clipboard.writeText(text); setMessage("متن ایده کپی شد."); }
+    catch { setMessage("کپی خودکار در این مرورگر در دسترس نیست."); }
+  }
+
+  const savedCount = useMemo(() => saved.length, [saved]);
+
+  return (
+    <div className="wrap">
+      <header className="nav">
+        <div className="logo">DORO<b>VA</b></div>
+        <div className="nav-right">
+          <div className="navtag">CREATIVE IDEA STUDIO ✦</div>
+          {isSupabaseConfigured ? (
+            <div className="auth">
+              {userEmail ? <>
+                <span className="hint">{userEmail}</span>
+                <button className="secondary" onClick={logout}>خروج</button>
+              </> : <>
+                <input aria-label="ایمیل" type="email" placeholder="ایمیل" value={email} onChange={e => setEmail(e.target.value)} />
+                <input aria-label="رمز عبور" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" value={password} onChange={e => setPassword(e.target.value)} />
+                <button className="secondary" disabled={authBusy} onClick={() => handleAuth("signin")}>ورود</button>
+                <button className="secondary" disabled={authBusy} onClick={() => handleAuth("signup")}>ثبت‌نام</button>
+              </>}
+            </div>
+          ) : <span className="hint">حساب کاربری پس از تنظیم Supabase فعال می‌شود</span>}
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="overline">جرقه‌ی بعدی از اینجا شروع می‌شه</div>
+        <h1>فکر کن. خلق کن. <span>متفاوت باش.</span></h1>
+        <p>DOROVA استودیوی ایده‌پردازی محتوای توست؛ موضوعت رو مشخص کن و با کمک هوش مصنوعی ایده‌های اختصاصی بساز.</p>
+      </section>
+
+      {!process.env.NEXT_PUBLIC_SUPABASE_URL && <div className="notice">برای فعال شدن ثبت‌نام و ذخیره ابری، ابتدا پروژه Supabase بساز و متغیرهای محیطی را تنظیم کن. راهنما در فایل README قرار دارد.</div>}
+
+      <main className="grid">
+        <aside className="panel">
+          <h2>✦ ایده‌ات رو بساز</h2>
+          <form onSubmit={generate}>
+            <div className="field"><label htmlFor="category">حوزه فعالیت</label><select id="category" value={inputs.category} onChange={e => update("category", e.target.value)}>{categories.map(x => <option key={x}>{x}</option>)}</select></div>
+            <div className="field"><label htmlFor="topic">موضوع دقیق محتوا</label><input id="topic" value={inputs.topic} onChange={e => update("topic", e.target.value)} placeholder="مثلاً معرفی محصول جدید یا آموزش یک مهارت" /></div>
+            <div className="field"><label htmlFor="platform">پلتفرم انتشار</label><select id="platform" value={inputs.platform} onChange={e => update("platform", e.target.value)}>{["اینستاگرام","یوتیوب","تیک‌تاک","تلگرام","لینکدین","وبلاگ","سایر"].map(x => <option key={x}>{x}</option>)}</select></div>
+            <div className="field"><label htmlFor="format">قالب محتوا</label><select id="format" value={inputs.format} onChange={e => update("format", e.target.value)}>{formats.map(x => <option key={x}>{x}</option>)}</select></div>
+            <div className="field"><label htmlFor="count">تعداد ایده</label><select id="count" value={inputs.count} onChange={e => update("count", Number(e.target.value))}>{[1,2,3,4,5].map(x => <option key={x} value={x}>{x} ایده</option>)}</select></div>
+            <div className="field"><label htmlFor="goal">هدف محتوا</label><select id="goal" value={inputs.goal} onChange={e => update("goal", e.target.value)}>{["افزایش تعامل و کامنت","افزایش بازدید","آموزش و ارزش‌آفرینی","اعتمادسازی","معرفی محصول یا خدمات","افزایش فالوور","فروش"].map(x => <option key={x}>{x}</option>)}</select></div>
+            <div className="field"><label htmlFor="tone">لحن محتوا</label><select id="tone" value={inputs.tone} onChange={e => update("tone", e.target.value)}>{["خلاقانه و ترند","صمیمی و خودمانی","حرفه‌ای و تخصصی","طنز و سرگرم‌کننده","مینیمال و لوکس","انرژی‌بخش و انگیزشی"].map(x => <option key={x}>{x}</option>)}</select></div>
+            <div className="field"><label htmlFor="audience">مخاطب هدف</label><input id="audience" value={inputs.audience} onChange={e => update("audience", e.target.value)} placeholder="مثلاً دانشجوها، صاحبان کسب‌وکار…" /></div>
+            <div className="field"><label htmlFor="brand">هویت و سبک برند</label><input id="brand" value={inputs.brand} onChange={e => update("brand", e.target.value)} placeholder="مثلاً لوکس، مینیمال، صمیمی…" /></div>
+            <div className="field"><label htmlFor="notes">توضیحات اختصاصی</label><textarea id="notes" value={inputs.notes} onChange={e => update("notes", e.target.value)} placeholder="هر نکته‌ای که مدل باید بداند…" /></div>
+            <button className="primary" type="submit" disabled={busy}>{busy ? "در حال تولید…" : "✦ ایده‌های من رو بساز"}</button>
+          </form>
+          <div className="saved">
+            <div className="saved-head"><h3>♡ ایده‌های ذخیره‌شده ({savedCount})</h3><button className="secondary" onClick={loadSaved} disabled={!userEmail}>به‌روزرسانی</button></div>
+            <div className="saved-list">
+              {!userEmail ? <div className="hint">برای ذخیره و مشاهده آنلاین، وارد حساب کاربری شو.</div> :
+                saved.length ? saved.map(item => <div className="saved-item" key={item.id}><span>{item.title}</span><button className="secondary" onClick={() => deleteSaved(item.id)}>حذف</button></div>) :
+                <div className="hint">هنوز ایده‌ای ذخیره نکردی.</div>}
+            </div>
+          </div>
+        </aside>
+
+        <section className="output">
+          <div className="output-head"><h2>✧ اتاق ایده‌های DOROVA</h2><span className="hint">{busy ? "در حال ارتباط با مدل…" : "ایده‌های اختصاصی تو"}</span></div>
+          {ideas.length ? <div className="cards">{ideas.map((idea, i) => <article className="idea" key={`${idea.title}-${i}`}>
+            <div className="idea-title"><h3>{i + 1}. {idea.title}</h3><span className="tag">{idea.category}</span></div>
+            <p><b>توضیح ایده:</b> {idea.description}</p>
+            <p><b>قلاب شروع (Hook):</b> {idea.hook}</p>
+            <p><b>سناریوی کامل:</b> {idea.script}</p>
+            {idea.scenes.length > 0 && <p><b>پیشنهاد صحنه‌ها:</b> {idea.scenes.join(" | ")}</p>}
+            <p><b>متن گویندگی:</b> {idea.voiceover}</p>
+            <p><b>کپشن:</b> {idea.caption}</p>
+            <p><b>دعوت به اقدام (CTA):</b> {idea.cta}</p>
+            <p><b>هشتگ‌ها:</b> {idea.hashtags.join(" ") || "—"}</p>
+            <p><b>پیشنهاد کاور:</b> {idea.cover}</p>
+            <p><b>موسیقی یا افکت:</b> {idea.audio}</p>
+            {idea.alternatives.length > 0 && <p><b>عنوان‌های جایگزین:</b> {idea.alternatives.join("، ")}</p>}
+            <div className="actions"><button className="secondary" onClick={() => saveIdea(idea)}>♡ ذخیره در حساب</button><button className="secondary" onClick={() => copyIdea(idea)}>کپی متن</button></div>
+          </article>)}</div> : <div className="empty"><div className="symbol">✦</div><strong>ایده‌هات اینجا متولد می‌شن</strong><div>موضوعت رو وارد کن و روی دکمه ساخت ایده بزن.</div></div>}
+          {message && <div className="status-message" role="status">{message}</div>}
+        </section>
+      </main>
+      <div className="foot">DOROVA © — Made for curious minds.</div>
+    </div>
+  );
+}
