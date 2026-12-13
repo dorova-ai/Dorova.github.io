@@ -127,13 +127,33 @@ export default function Home() {
       setMessage(error instanceof Error ? error.message : "خطای ناشناخته رخ داد.");
     } finally { setBusy(false); }
   }
+async function saveIdea(idea: Idea) {
+    if (!supabase || !userEmail) {
+      setMessage("برای ذخیره آنلاین، ابتدا وارد حساب کاربری شو.");
+      return;
+    }
 
-  async function saveIdea(idea: Idea) {
-    if (!supabase || !userEmail) { setMessage("برای ذخیره آنلاین، ابتدا وارد حساب کاربری شو و Supabase را تنظیم کن."); return; }
-    const { error } = await supabase.from("saved_ideas").insert({ title: idea.title, payload: idea });
-    if (error) setMessage("ذخیره انجام نشد: " + error.message);
-    else { setMessage("ایده در حساب کاربری ذخیره شد."); loadSaved(); }
-  }
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      setMessage("برای ذخیره ایده ابتدا دوباره وارد حساب کاربری شو.");
+      return;
+    }
+
+    const { error } = await supabase.from("saved_ideas").insert({
+      user_id: user.id,
+      title: idea.title,
+      payload: idea
+    });
+
+    if (error) {
+      setMessage("ذخیره انجام نشد: " + error.message);
+    } else {
+      setMessage("ایده در حساب کاربری ذخیره شد.");
+      loadSaved();
+    }
+}
+  
 
   async function deleteSaved(id: string) {
     if (!supabase) return;
