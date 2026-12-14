@@ -289,6 +289,7 @@ a {
   .nav {
     flex-wrap: wrap;
   }
+  
 
   .hero h1 {
     font-size: 32px;
@@ -296,5 +297,108 @@ a {
 
   .saved-item {
     align-items: flex-start;
+  }
+}
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 8, 15, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  color: #24202b;
+  border-radius: 24px;
+  padding: 42px 30px 30px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: authAppear 0.25s ease;
+}
+
+.auth-close {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  border: none;
+  background: #f2eff5;
+  color: #51465c;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.auth-modal .logo {
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.auth-modal h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.auth-modal p {
+  color: #817989;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.auth-modal input {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #e6e0eb;
+  border-radius: 12px;
+  background: #faf9fc;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.auth-modal input:focus {
+  border-color: #a77bd0;
+}
+
+.auth-modal > .primary {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #817989;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #9060bd;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+@keyframes authAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
