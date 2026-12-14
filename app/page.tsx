@@ -322,7 +322,7 @@ async function saveIdea(idea: Idea) {
       {!process.env.NEXT_PUBLIC_SUPABASE_URL && <div className="notice">برای فعال شدن ثبت‌نام و ذخیره ابری، ابتدا پروژه Supabase بساز و متغیرهای محیطی را تنظیم کن. راهنما در فایل README قرار دارد.</div>}
 
       <main className="grid">
-        <aside className="panel">
+        <aside className="panel" id="create">
           <h2>✦ ایده‌ات رو بساز</h2>
           <form onSubmit={generate}>
             <div className="field"><label htmlFor="category">حوزه فعالیت</label><select id="category" value={inputs.category} onChange={e => update("category", e.target.value)}>{categories.map(x => <option key={x}>{x}</option>)}</select></div>
