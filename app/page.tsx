@@ -189,16 +189,18 @@ async function saveIdea(idea: Idea) {
           <div className="navtag">CREATIVE IDEA STUDIO ✦</div>
           {isSupabaseConfigured ? (
             <div className="auth">
-              {userEmail ? <>
-                <span className="hint">{userEmail}</span>
-                <button className="secondary" onClick={logout}>خروج</button>
-              </> : <>
-                <input aria-label="ایمیل" type="email" placeholder="ایمیل" value={email} onChange={e => setEmail(e.target.value)} />
-                <input aria-label="رمز عبور" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" value={password} onChange={e => setPassword(e.target.value)} />
-                <button className="secondary" disabled={authBusy} onClick={() => handleAuth("signin")}>ورود</button>
-                <button className="secondary" disabled={authBusy} onClick={() => handleAuth("signup")}>ثبت‌نام</button>
-              </>}
-            </div>
+  {userEmail ? <>
+    <span className="hint">{userEmail}</span>
+    <button className="secondary" onClick={logout}>خروج</button>
+  </> : <>
+    <button className="secondary" onClick={() => setAuthModal("signin")}>
+      ورود
+    </button>
+    <button className="primary" onClick={() => setAuthModal("signup")}>
+      ثبت‌نام
+    </button>
+  </>}
+</div>
           ) : <span className="hint">حساب کاربری پس از تنظیم Supabase فعال می‌شود</span>}
         </div>
       </header>
