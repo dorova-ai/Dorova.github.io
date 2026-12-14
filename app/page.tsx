@@ -101,10 +101,15 @@ const [confirmPassword, setConfirmPassword] = useState("");
       ? await supabase.auth.signUp({ email: email.trim(), password })
       : await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setAuthBusy(false);
-    if (result.error) setMessage(result.error.message);
-    else setMessage(mode === "signup" ? "اگر تأیید ایمیل در Supabase فعال باشد، لینک تأیید برایت ارسال می‌شود." : "با موفقیت وارد شدی.");
-  }
-
+    if (result.error) {
+  setAuthMessage(result.error.message);
+} else {
+  setAuthMessage(
+    mode === "signup"
+      ? "ثبت‌نام انجام شد! اگر تأیید ایمیل فعال باشد، لینک تأیید برایت ارسال می‌شود."
+      : "با موفقیت وارد شدی."
+  );
+    }
   async function logout() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
