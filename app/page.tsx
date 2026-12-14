@@ -133,7 +133,7 @@ const [confirmPassword, setConfirmPassword] = useState("");
     setAuthBusy(false);
   }
 }
-    }
+    
   async function logout() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
