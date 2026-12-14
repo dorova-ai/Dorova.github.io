@@ -126,7 +126,7 @@ a {
 }
 
 .panel, .output, .saved {
-  background: rgba(25,18,41,.92);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px;
