@@ -337,7 +337,7 @@ async function saveIdea(idea: Idea) {
             <div className="field"><label htmlFor="notes">توضیحات اختصاصی</label><textarea id="notes" value={inputs.notes} onChange={e => update("notes", e.target.value)} placeholder="هر نکته‌ای که مدل باید بداند…" /></div>
             <button className="primary" type="submit" disabled={busy}>{busy ? "در حال تولید…" : "✦ ایده‌های من رو بساز"}</button>
           </form>
-          <div className="saved">
+          <div className="saved" id="saved">
             <div className="saved-head"><h3>♡ ایده‌های ذخیره‌شده ({savedCount})</h3><button className="secondary" onClick={loadSaved} disabled={!userEmail}>به‌روزرسانی</button></div>
             <div className="saved-list">
               {!userEmail ? <div className="hint">برای ذخیره و مشاهده آنلاین، وارد حساب کاربری شو.</div> :
