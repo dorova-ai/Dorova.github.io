@@ -434,7 +434,9 @@ async function saveIdea(idea: Idea) {
     </div>
   </div>
 )}
-      <div className="foot">ساخته شده با عشق توسط درسا احسانی‌پور ©</div>
+            <div className="foot">ساخته شده با عشق توسط درسا احسانی‌پور ©</div>
+      </div>
     </div>
+  </div>
   );
 }
