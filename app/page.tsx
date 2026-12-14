@@ -331,7 +331,7 @@ async function saveIdea(idea: Idea) {
         disabled={authBusy}
         onClick={() => {
           if (authModal === "signup" && password !== confirmPassword) {
-            setMessage("تکرار رمز عبور با رمز اصلی مطابقت ندارد.");
+            setAuthMessage("تکرار رمز عبور با رمز اصلی مطابقت ندارد.");
             return;
           }
           handleAuth(authModal);
