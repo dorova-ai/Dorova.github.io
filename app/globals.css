@@ -227,7 +227,7 @@ a {
 }
 
 .idea {
-  background: linear-gradient(145deg, #211832, #181124);
+  background: var(--panel-light);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px;
