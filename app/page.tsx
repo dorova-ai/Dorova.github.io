@@ -259,6 +259,69 @@ async function saveIdea(idea: Idea) {
           {message && <div className="status-message" role="status">{message}</div>}
         </section>
       </main>
+     {authModal && (
+  <div className="auth-overlay" onClick={() => setAuthModal(null)}>
+    <div className="auth-modal" onClick={e => e.stopPropagation()}>
+      <button className="auth-close" onClick={() => setAuthModal(null)}>×</button>
+
+      <div className="logo">DORO<b>VA</b></div>
+
+      <h2>{authModal === "signup" ? "ساخت حساب جدید" : "خوش برگشتی!"}</h2>
+      <p>
+        {authModal === "signup"
+          ? "به دنیای خلاق DOROVA خوش اومدی."
+          : "برای ورود به حساب خودت اطلاعاتت رو وارد کن."}
+      </p>
+
+      <input
+        type="email"
+        placeholder="آدرس ایمیل"
+        value={email}
+        onChange={e => setEmail(e.target.value)}
+      />
+
+      <input
+        type="password"
+        placeholder="رمز عبور (حداقل ۸ کاراکتر)"
+        value={password}
+        onChange={e => setPassword(e.target.value)}
+      />
+
+      {authModal === "signup" && (
+        <input
+          type="password"
+          placeholder="تکرار رمز عبور"
+          value={confirmPassword}
+          onChange={e => setConfirmPassword(e.target.value)}
+        />
+      )}
+
+      <button
+        className="primary"
+        disabled={authBusy}
+        onClick={() => {
+          if (authModal === "signup" && password !== confirmPassword) {
+            setMessage("تکرار رمز عبور با رمز اصلی مطابقت ندارد.");
+            return;
+          }
+          handleAuth(authModal);
+        }}
+      >
+        {authBusy ? "لطفاً صبر کن..." : authModal === "signup" ? "ایجاد حساب کاربری" : "ورود به حساب"}
+      </button>
+
+      <div className="auth-switch">
+        {authModal === "signup" ? "قبلاً حساب ساختی؟" : "هنوز حساب نداری؟"}
+        <button onClick={() => {
+          setAuthModal(authModal === "signup" ? "signin" : "signup");
+          setConfirmPassword("");
+        }}>
+          {authModal === "signup" ? "ورود" : "ثبت‌نام"}
+        </button>
+      </div>
+    </div>
+  </div>
+)}
       <div className="foot">DOROVA © — Made for curious minds.</div>
     </div>
   );
