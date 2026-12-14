@@ -37,7 +37,7 @@ function asStringArray(value: unknown): string[] {
 }
 function normalizeIdeas(raw: unknown, category: string): Idea[] {
   const arr = Array.isArray(raw) ? raw : [];
-  return arr.map((item: any, i): Idea => ({
+  return arr.map((item: Record<string, unknown>, i): Idea => ({
     title: safeText(item?.title, `ایده ${i + 1}`),
     category: safeText(item?.category, category),
     description: safeText(item?.description ?? item?.idea),
@@ -62,7 +62,7 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [saved, setSaved] = useState<any[]>([]);
+  const [saved, setSaved] = useState<{ id: string; title: string; payload: Idea; created_at: string }[]>([]);
   const [authBusy, setAuthBusy] = useState(false);
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function Home() {
   useEffect(() => {
     if (!supabase || !userEmail) return;
     loadSaved();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [userEmail]);
 
   const update = (key: keyof Inputs, value: string | number) => setInputs(prev => ({ ...prev, [key]: value }));
