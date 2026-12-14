@@ -149,7 +149,7 @@ a {
 
 .field input, .field textarea, .field select {
   width: 100%;
-  background: #100b1d;
+  background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -189,7 +189,7 @@ a {
 
 .secondary {
   color: var(--purple-light);
-  background: #302344;
+  background: var(--panel-light);
 }
 
 .secondary:hover {
