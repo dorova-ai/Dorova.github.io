@@ -113,12 +113,17 @@ export default function Home() {
     if (!inputs.topic.trim()) { setMessage("موضوع محتوا را وارد کن تا مدل خروجی دقیق‌تری بسازد."); return; }
     setBusy(true); setMessage("در حال ارسال درخواست به مدل هوش مصنوعی…"); setIdeas([]);
     try {
-      const response = await fetch("/api/generate", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inputs),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "تولید محتوا ناموفق بود.");
+      if (!supabase) {
+  throw new Error("اتصال Supabase تنظیم نشده است.");
+}
+
+const { data, error } = await supabase.functions.invoke("generate", {
+  body: { inputs },
+});
+
+if (error) {
+  throw new Error(error.message || "ارتباط با هوش مصنوعی برقرار نشد.");
+}
       const normalized = normalizeIdeas(data.ideas, inputs.category);
       if (!normalized.length) throw new Error("مدل خروجی قابل‌خواندن تولید نکرد. دوباره تلاش کن.");
       setIdeas(normalized);
