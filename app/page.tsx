@@ -439,14 +439,4 @@ async function saveIdea(idea: Idea) {
     </div>
   </div>
   );
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 30px;
-}
-
-#dashboard,
-#create,
-#output,
-#saved {
-  scroll-margin-top: 30px;
 }
