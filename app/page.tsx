@@ -265,19 +265,34 @@ async function saveIdea(idea: Idea) {
       <div className="sidebar-label">منوی اصلی</div>
 
       <nav className="sidebar-nav">
-        <a href="#dashboard" className="sidebar-link active">
-          ✦ داشبورد
-        </a>
-        <a href="#create" className="sidebar-link">
-          ✧ ساخت ایده
-        </a>
-        <a href="#output" className="sidebar-link">
-          ◈ خروجی‌ها
-        </a>
-        <a href="#saved" className="sidebar-link">
-          ♡ ایده‌های ذخیره‌شده
-        </a>
-      </nav>
+  <a
+    href="#dashboard"
+    className={`sidebar-link ${activeSection === "dashboard" ? "active" : ""}`}
+  >
+    ✦ داشبورد
+  </a>
+
+  <a
+    href="#create"
+    className={`sidebar-link ${activeSection === "create" ? "active" : ""}`}
+  >
+    ✧ ساخت ایده
+  </a>
+
+  <a
+    href="#output"
+    className={`sidebar-link ${activeSection === "output" ? "active" : ""}`}
+  >
+    ◈ خروجی‌ها
+  </a>
+
+  <a
+    href="#saved"
+    className={`sidebar-link ${activeSection === "saved" ? "active" : ""}`}
+  >
+    ♡ ایده‌های ذخیره‌شده
+  </a>
+</nav>
 
       <div className="sidebar-bottom">
         <span>✦</span>
