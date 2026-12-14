@@ -310,7 +310,11 @@ async function saveIdea(idea: Idea) {
       >
         {authBusy ? "لطفاً صبر کن..." : authModal === "signup" ? "ایجاد حساب کاربری" : "ورود به حساب"}
       </button>
-
+{(authMessage || message) && (
+  <div className="auth-message" role="status">
+    {authMessage || message}
+  </div>
+)}
       <div className="auth-switch">
         {authModal === "signup" ? "قبلاً حساب ساختی؟" : "هنوز حساب نداری؟"}
         <button onClick={() => {
