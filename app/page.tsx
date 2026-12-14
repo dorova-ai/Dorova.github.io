@@ -313,7 +313,7 @@ async function saveIdea(idea: Idea) {
         </div>
       </header>
 
-      <section className="hero">
+      <section className="hero" id="dashboard">
         <div className="overline">جرقه‌ی بعدی از اینجا شروع می‌شه</div>
         <h1>فکر کن. خلق کن. <span>متفاوت باش.</span></h1>
         <p>DOROVA استودیوی ایده‌پردازی محتوای توست؛ موضوعت رو مشخص کن و با کمک هوش مصنوعی ایده‌های اختصاصی بساز.</p>
