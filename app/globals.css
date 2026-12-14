@@ -804,4 +804,14 @@ a {
     width: 100%;
     margin: 0;
   }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+#dashboard,
+#create,
+#output,
+#saved {
+  scroll-margin-top: 30px;
 }
