@@ -347,7 +347,7 @@ async function saveIdea(idea: Idea) {
           </div>
         </aside>
 
-        <section className="output">
+        <section className="output" id="output">
           <div className="output-head"><h2>✧ اتاق ایده‌های DOROVA</h2><span className="hint">{busy ? "در حال ارتباط با مدل…" : "ایده‌های اختصاصی تو"}</span></div>
           {ideas.length ? <div className="cards">{ideas.map((idea, i) => <article className="idea" key={`${idea.title}-${i}`}>
             <div className="idea-title"><h3>{i + 1}. {idea.title}</h3><span className="tag">{idea.category}</span></div>
