@@ -94,21 +94,45 @@ const [confirmPassword, setConfirmPassword] = useState("");
   }
 
   async function handleAuth(mode: "signin" | "signup") {
-    if (!supabase) return;
-    if (!email.trim() || password.length < 8) { setMessage("ایمیل را وارد کن و رمز عبور حداقل ۸ کاراکتری انتخاب کن."); return; }
-    setAuthBusy(true); setMessage("");
+  if (!supabase) {
+    setAuthMessage("اتصال به سرور برقرار نیست.");
+    return;
+  }
+
+  if (!email.trim() || password.length < 8) {
+    setAuthMessage("ایمیل و رمز عبور حداقل ۸ کاراکتری را وارد کن.");
+    return;
+  }
+
+  setAuthBusy(true);
+  setAuthMessage("");
+
+  try {
     const result = mode === "signup"
-      ? await supabase.auth.signUp({ email: email.trim(), password })
-      : await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setAuthBusy(false);
+      ? await supabase.auth.signUp({
+          email: email.trim(),
+          password
+        })
+      : await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password
+        });
+
     if (result.error) {
-  setAuthMessage(result.error.message);
-} else {
-  setAuthMessage(
-    mode === "signup"
-      ? "ثبت‌نام انجام شد! اگر تأیید ایمیل فعال باشد، لینک تأیید برایت ارسال می‌شود."
-      : "با موفقیت وارد شدی."
-  );
+      setAuthMessage(result.error.message);
+    } else {
+      setAuthMessage(
+        mode === "signup"
+          ? "ثبت‌نام انجام شد! ایمیلت را برای تأیید بررسی کن."
+          : "با موفقیت وارد شدی."
+      );
+    }
+  } catch {
+    setAuthMessage("خطایی رخ داد. دوباره تلاش کن.");
+  } finally {
+    setAuthBusy(false);
+  }
+}
     }
   async function logout() {
     if (!supabase) return;
