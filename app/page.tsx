@@ -235,7 +235,33 @@ async function saveIdea(idea: Idea) {
       <header className="nav">
         <div className="logo">DORO<b>VA</b></div>
         <div className="nav-right">
-          <div className="navtag">CREATIVE IDEA STUDIO ✦</div>
+         <div className="theme-switch" aria-label="انتخاب پوسته">
+  <button
+    type="button"
+    className={theme === "light" ? "active" : ""}
+    onClick={() => setTheme("light")}
+  >
+    ☀ روشن
+  </button>
+
+  <button
+    type="button"
+    className={theme === "dark" ? "active" : ""}
+    onClick={() => setTheme("dark")}
+  >
+    ☾ تاریک
+  </button>
+
+  <button
+    type="button"
+    className={theme === "system" ? "active" : ""}
+    onClick={() => setTheme("system")}
+  >
+    ◐ سیستم
+  </button>
+</div>
+         <div className="navtag">CREATIVE IDEA STUDIO ✦</div>
+        
           {isSupabaseConfigured ? (
             <div className="auth">
   {userEmail ? <>
