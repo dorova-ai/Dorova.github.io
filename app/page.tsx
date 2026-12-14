@@ -66,6 +66,7 @@ export default function Home() {
   const [authBusy, setAuthBusy] = useState(false);
  const [authModal, setAuthModal] = useState<"signin" | "signup" | null>(null);
 const [confirmPassword, setConfirmPassword] = useState("");
+ const [authMessage, setAuthMessage] = useState("");
 
   useEffect(() => {
     if (!supabase) return;
