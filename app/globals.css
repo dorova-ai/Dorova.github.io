@@ -402,3 +402,13 @@ a {
     transform: translateY(0) scale(1);
   }
 }
+.auth-modal input {
+  color: #24202b !important;
+  background: #faf9fc !important;
+  caret-color: #9060bd;
+}
+
+.auth-modal input::placeholder {
+  color: #9991a3 !important;
+  opacity: 1;
+}
