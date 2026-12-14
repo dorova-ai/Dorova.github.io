@@ -31,9 +31,9 @@ body {
   min-height: 100vh;
   font-family: 'Vazirmatn', sans-serif;
   background:
-    radial-gradient(ellipse at 50% -15%, #352052 0%, transparent 48%),
-    var(--bg);
-  color: var(--text);
+  radial-gradient(ellipse at 50% -15%, rgba(167,139,250,.16) 0%, transparent 48%),
+  var(--bg);
+transition: background .3s ease, color .3s ease;
 }
 
 button, input, textarea, select {
