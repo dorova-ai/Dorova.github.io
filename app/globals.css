@@ -143,7 +143,7 @@ a {
   flex-direction: column;
   gap: 8px;
   margin: 17px 0;
-  color: #ddd4eb;
+  color: var(--text);
   font-size: 13px;
 }
 
@@ -241,7 +241,7 @@ a {
 }
 
 .idea p {
-  color: #d0c6df;
+  color: var(--muted);
   line-height: 2;
   font-size: 14px;
 }
