@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
-
+type ThemeMode = "dark" | "light" | "system";
 type Idea = {
   title: string;
   category: string;
