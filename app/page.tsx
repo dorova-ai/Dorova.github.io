@@ -231,7 +231,40 @@ async function saveIdea(idea: Idea) {
   const savedCount = useMemo(() => saved.length, [saved]);
 
   return (
-    <div className="wrap">
+  <div className="app-shell">
+    <aside className="sidebar">
+      <div className="sidebar-brand">
+        DORO<span>VA</span>
+        <small>CREATIVE STUDIO</small>
+      </div>
+
+      <div className="sidebar-label">منوی اصلی</div>
+
+      <nav className="sidebar-nav">
+        <a href="#dashboard" className="sidebar-link active">
+          ✦ داشبورد
+        </a>
+        <a href="#create" className="sidebar-link">
+          ✧ ساخت ایده
+        </a>
+        <a href="#output" className="sidebar-link">
+          ◈ خروجی‌ها
+        </a>
+        <a href="#saved" className="sidebar-link">
+          ♡ ایده‌های ذخیره‌شده
+        </a>
+      </nav>
+
+      <div className="sidebar-bottom">
+        <span>✦</span>
+        <p>DOROVA AI</p>
+        <small>ایده‌های بزرگ از یک جرقه شروع می‌شوند.</small>
+      </div>
+    </aside>
+
+    <div className="main-content">
+      <div className="wrap">
+    
       <header className="nav">
         <div className="logo">DORO<b>VA</b></div>
         <div className="nav-right">
