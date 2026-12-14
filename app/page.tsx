@@ -56,6 +56,25 @@ function normalizeIdeas(raw: unknown, category: string): Idea[] {
 
 export default function Home() {
   const [inputs, setInputs] = useState<Inputs>(initial);
+ const [theme, setTheme] = useState<ThemeMode>("system");
+const [themeReady, setThemeReady] = useState(false);
+
+useEffect(() => {
+  const stored = localStorage.getItem("dorova-theme");
+
+  if (stored === "dark" || stored === "light" || stored === "system") {
+    setTheme(stored);
+  }
+
+  setThemeReady(true);
+}, []);
+
+useEffect(() => {
+  if (!themeReady) return;
+
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("dorova-theme", theme);
+}, [theme, themeReady]);
   const [ideas, setIdeas] = useState<Idea[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
