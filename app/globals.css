@@ -178,7 +178,7 @@ a {
 
 .primary {
   width: 100%;
-  color: #170d27;
+  color: #ffffff;
   background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
 }
 
@@ -188,7 +188,7 @@ a {
 }
 
 .secondary {
-  color: var(--purple-light);
+  color: var(--text);
   background: var(--panel-light);
 }
 
