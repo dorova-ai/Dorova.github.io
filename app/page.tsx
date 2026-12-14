@@ -87,7 +87,30 @@ useEffect(() => {
  const [authModal, setAuthModal] = useState<"signin" | "signup" | null>(null);
 const [confirmPassword, setConfirmPassword] = useState("");
  const [authMessage, setAuthMessage] = useState("");
+const [activeSection, setActiveSection] = useState("dashboard");
 
+useEffect(() => {
+  const sectionIds = ["dashboard", "create", "output", "saved"];
+
+  const handleScroll = () => {
+    let current = "dashboard";
+
+    sectionIds.forEach((id) => {
+      const element = document.getElementById(id);
+
+      if (element && element.getBoundingClientRect().top <= 180) {
+        current = id;
+      }
+    });
+
+    setActiveSection(current);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+  handleScroll();
+
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setUserEmail(data.session?.user.email ?? null));
