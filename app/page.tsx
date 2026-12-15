@@ -73,7 +73,14 @@ useEffect(() => {
 useEffect(() => {
   if (!themeReady) return;
 
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+
+  root.setAttribute("data-theme", theme);
+  root.style.colorScheme =
+    theme === "system"
+      ? "light dark"
+      : theme;
+
   localStorage.setItem("dorova-theme", theme);
 }, [theme, themeReady]);
   const [ideas, setIdeas] = useState<Idea[]>([]);
