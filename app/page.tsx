@@ -419,68 +419,148 @@ async function saveIdea(idea: Idea) {
       </main>
      {authModal && (
   <div className="auth-overlay" onClick={() => setAuthModal(null)}>
-    <div className="auth-modal" onClick={e => e.stopPropagation()}>
-      <button className="auth-close" onClick={() => setAuthModal(null)}>×</button>
+    <div className="auth-modal premium-auth" onClick={e => e.stopPropagation()}>
 
-      <div className="logo">DORO<b>VA</b></div>
+      <button
+        className="auth-close"
+        type="button"
+        onClick={() => setAuthModal(null)}
+      >
+        ×
+      </button>
 
-      <h2>{authModal === "signup" ? "ساخت حساب جدید" : "خوش برگشتی!"}</h2>
-      <p>
-        {authModal === "signup"
-          ? "به دنیای خلاق DOROVA خوش اومدی."
-          : "برای ورود به حساب خودت اطلاعاتت رو وارد کن."}
-      </p>
+      <div className="auth-brand">
+        <div className="auth-logo">DORO<span>VA</span></div>
+        <div className="auth-brand-caption">CREATIVE IDEA STUDIO</div>
+      </div>
 
-      <input
-        type="email"
-        placeholder="آدرس ایمیل"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-      />
+      <div className="auth-heading">
+        <span className="auth-eyebrow">WELCOME TO DOROVA</span>
+        <h2>
+          {authModal === "signup" ? "حساب خودت رو بساز" : "خوش برگشتی!"}
+        </h2>
+        <p>
+          {authModal === "signup"
+            ? "به فضای خلاقیت و ایده‌های تازه خوش اومدی."
+            : "برای ادامه مسیر خلاقیتت وارد حساب شو."}
+        </p>
+      </div>
 
-      <input
-        type="password"
-        placeholder="رمز عبور (حداقل ۸ کاراکتر)"
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-      />
+      <div className="auth-tabs">
+        <button
+          type="button"
+          className={authModal === "signin" ? "active" : ""}
+          onClick={() => {
+            setAuthModal("signin");
+            setAuthMessage("");
+          }}
+        >
+          ورود
+        </button>
 
-      {authModal === "signup" && (
+        <button
+          type="button"
+          className={authModal === "signup" ? "active" : ""}
+          onClick={() => {
+            setAuthModal("signup");
+            setAuthMessage("");
+          }}
+        >
+          ثبت‌نام
+        </button>
+      </div>
+
+      <div className="auth-fields">
+        <label>آدرس ایمیل</label>
         <input
-          type="password"
-          placeholder="تکرار رمز عبور"
-          value={confirmPassword}
-          onChange={e => setConfirmPassword(e.target.value)}
+          className="auth-input"
+          type="email"
+          dir="ltr"
+          placeholder="name@example.com"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
         />
+
+        <label>رمز عبور</label>
+        <div className="auth-password-wrap">
+          <input
+            className="auth-input"
+            type={showPassword ? "text" : "password"}
+            dir="ltr"
+            placeholder="حداقل ۸ کاراکتر"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+          />
+          <button
+            type="button"
+            className="auth-eye"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? "مخفی‌کردن" : "نمایش"}
+          </button>
+        </div>
+
+        {authModal === "signup" && (
+          <>
+            <label>تکرار رمز عبور</label>
+            <div className="auth-password-wrap">
+              <input
+                className="auth-input"
+                type={showConfirmPassword ? "text" : "password"}
+                dir="ltr"
+                placeholder="رمز عبور را دوباره وارد کن"
+                value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="auth-eye"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
+                {showConfirmPassword ? "مخفی‌کردن" : "نمایش"}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {authModal === "signin" && (
+        <div className="auth-forgot">
+          ورود با ایمیل و رمز عبور
+        </div>
       )}
 
       <button
-        className="primary"
+        className="primary auth-submit"
+        type="button"
         disabled={authBusy}
         onClick={() => {
           if (authModal === "signup" && password !== confirmPassword) {
             setAuthMessage("تکرار رمز عبور با رمز اصلی مطابقت ندارد.");
             return;
           }
+
           handleAuth(authModal);
         }}
       >
-        {authBusy ? "لطفاً صبر کن..." : authModal === "signup" ? "ایجاد حساب کاربری" : "ورود به حساب"}
+        {authBusy
+          ? "لطفاً صبر کن..."
+          : authModal === "signup"
+            ? "ساخت حساب کاربری"
+            : "ورود به DOROVA"}
+        <span>✦</span>
       </button>
-{(authMessage || message) && (
-  <div className="auth-message" role="status">
-    {authMessage || message}
-  </div>
-)}
-      <div className="auth-switch">
-        {authModal === "signup" ? "قبلاً حساب ساختی؟" : "هنوز حساب نداری؟"}
-        <button onClick={() => {
-          setAuthModal(authModal === "signup" ? "signin" : "signup");
-          setConfirmPassword("");
-        }}>
-          {authModal === "signup" ? "ورود" : "ثبت‌نام"}
-        </button>
+
+      {(authMessage || message) && (
+        <div className="auth-message" role="status">
+          {authMessage || message}
+        </div>
+      )}
+
+      <div className="auth-bottom">
+        با ورود به DOROVA، وارد فضای اختصاصی ایده‌پردازی خودت می‌شی.
       </div>
+
     </div>
   </div>
 )}
