@@ -93,6 +93,8 @@ useEffect(() => {
   const [authBusy, setAuthBusy] = useState(false);
  const [authModal, setAuthModal] = useState<"signin" | "signup" | null>(null);
 const [confirmPassword, setConfirmPassword] = useState("");
+ const [showPassword, setShowPassword] = useState(false);
+const [showConfirmPassword, setShowConfirmPassword] = useState(false);
  const [authMessage, setAuthMessage] = useState("");
 const [activeSection, setActiveSection] = useState("dashboard");
 
