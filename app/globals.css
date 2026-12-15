@@ -271,13 +271,24 @@ a {
 }
 
 .logo {
-  display: flex;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
-  font-size: 20px;
+  justify-content: flex-start;
+  direction: ltr;
+  unicode-bidi: isolate;
+  gap: 0;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
   font-weight: 900;
   letter-spacing: 1.5px;
   color: var(--text);
+  white-space: nowrap;
+}
+
+.logo b {
+  color: var(--primary);
+  font-weight: 900;
 }
 
 .nav-right {
