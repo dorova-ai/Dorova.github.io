@@ -1558,3 +1558,126 @@ html[data-theme="light"] .idea {
       background .22s ease;
   }
 }
+/* =========================================
+   DOROVA — PREMIUM IDEA CARDS
+   Output section only
+========================================= */
+
+.output .cards {
+  gap: 24px;
+}
+
+.output .idea {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  border: 1px solid rgba(190, 155, 255, 0.16);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(190, 155, 255, 0.055), transparent 42%),
+    var(--panel);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.13);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.output .idea:hover {
+  transform: translateY(-4px);
+  border-color: rgba(190, 155, 255, 0.34);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+}
+
+.output .idea-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(190, 155, 255, 0.14);
+}
+
+.output .idea-title h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.9;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.output .idea .tag {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(190, 155, 255, 0.1);
+  border: 1px solid rgba(190, 155, 255, 0.2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.output .idea p {
+  margin: 0 0 15px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(150, 140, 170, 0.055);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.1;
+  overflow-wrap: anywhere;
+}
+
+.output .idea p b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.output .idea .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(190, 155, 255, 0.13);
+}
+
+.output .idea .actions button {
+  flex: 1;
+  min-width: 130px;
+  min-height: 44px;
+  border-radius: 13px;
+  font-weight: 800;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.output .idea .actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+@media (max-width: 600px) {
+  .output .idea {
+    padding: 18px;
+    border-radius: 19px;
+  }
+
+  .output .idea-title h3 {
+    font-size: 16px;
+  }
+
+  .output .idea p {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .output .idea .actions {
+    flex-direction: column;
+  }
+
+  .output .idea .actions button {
+    width: 100%;
+  }
+}
