@@ -361,7 +361,7 @@ async function saveIdea(idea: Idea) {
   </>}
 </div>
           ) : <span className="hint">حساب کاربری پس از تنظیم Supabase فعال می‌شود</span>}
-        </div>
+        
       </header>
 <div className="theme-menu-wrap">
   <button
