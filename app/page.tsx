@@ -318,7 +318,7 @@ async function saveIdea(idea: Idea) {
       <header className="nav">
         <div className="logo">DORO<b>VA</b></div>
         <div className="nav-right">
-         <div className="theme-switch" aria-label="انتخاب پوسته">
+         
   <button
     type="button"
     className={theme === "light" ? "active" : ""}
@@ -362,7 +362,23 @@ async function saveIdea(idea: Idea) {
           ) : <span className="hint">حساب کاربری پس از تنظیم Supabase فعال می‌شود</span>}
         </div>
       </header>
+<div className="theme-menu-wrap">
+  <button
+    type="button"
+    className="theme-menu-trigger"
+    onClick={() => setThemeMenuOpen(!themeMenuOpen)}
+  >
+    ◐ تم <span>⌄</span>
+  </button>
 
+  {themeMenuOpen && (
+    <div className="theme-menu-dropdown">
+      <button type="button" className={theme === "light" ? "active" : ""} onClick={() => { setTheme("light"); setThemeMenuOpen(false); }}>☀ روشن</button>
+      <button type="button" className={theme === "dark" ? "active" : ""} onClick={() => { setTheme("dark"); setThemeMenuOpen(false); }}>☾ تاریک</button>
+      <button type="button" className={theme === "system" ? "active" : ""} onClick={() => { setTheme("system"); setThemeMenuOpen(false); }}>◐ سیستم</button>
+    </div>
+  )}
+</div>
       <section className="hero" id="dashboard">
         <div className="overline">جرقه‌ی بعدی از اینجا شروع می‌شه</div>
         <h1>فکر کن. خلق کن. <span>متفاوت باش.</span></h1>
