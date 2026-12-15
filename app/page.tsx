@@ -58,6 +58,7 @@ function normalizeIdeas(raw: unknown, category: string): Idea[] {
 export default function Home() {
   const [inputs, setInputs] = useState<Inputs>(initial);
  const [theme, setTheme] = useState<ThemeMode>("system");
+ const [themeMenuOpen, setThemeMenuOpen] = useState(false);
 const [themeReady, setThemeReady] = useState(false);
 
 useEffect(() => {
