@@ -302,9 +302,59 @@ a {
   transition: .2s ease;
 }
 
-.theme-switch:hover {
+/* PREMIUM THEME SELECTOR */
+
+.theme-switch {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px;
+  background: var(--panel-light);
+  border: 1px solid var(--border-strong);
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+  direction: rtl;
+}
+
+.theme-switch button {
+  min-height: 35px;
+  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all .22s ease;
+}
+
+.theme-switch button:hover {
   color: var(--text);
-  border-color: var(--primary);
+  background: var(--panel-hover);
+}
+
+.theme-switch button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #b77acb, #8069c9);
+  border-color: rgba(255,255,255,.12);
+  box-shadow: 0 4px 14px rgba(160,105,190,.25);
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .theme-switch button.active {
+  color: #fff;
+}
+
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .navtag {
