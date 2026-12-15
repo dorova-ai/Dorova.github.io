@@ -265,9 +265,11 @@ async function saveIdea(idea: Idea) {
   <div className="app-shell">
     <aside className="sidebar">
       <div className="sidebar-brand">
-        DORO<span>VA</span>
-        <small>CREATIVE STUDIO</small>
-      </div>
+  <div className="sidebar-brand-name">
+    DORO<span>VA</span>
+  </div>
+  <small>CREATIVE STUDIO</small>
+</div>
 
       <div className="sidebar-label">منوی اصلی</div>
 
