@@ -816,3 +816,152 @@ html {
 #saved {
   scroll-margin-top: 30px;
 }
+/* DOROVA PREMIUM DESIGN UPGRADE */
+
+:root {
+  --panel: #17131f;
+  --panel-light: #201a2b;
+  --panel-hover: #2a2137;
+  --border: rgba(225, 190, 240, 0.12);
+  --shadow: 0 20px 65px rgba(0, 0, 0, 0.32);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(193,139,208,.16), transparent 32%),
+    radial-gradient(ellipse at 5% 80%, rgba(233,166,220,.07), transparent 30%),
+    var(--bg);
+}
+
+.sidebar {
+  background: rgba(23, 19, 31, .94);
+  backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(233,166,220,.13);
+  box-shadow: -12px 0 45px rgba(0,0,0,.15);
+}
+
+.sidebar-brand {
+  letter-spacing: 2px;
+  font-size: 30px;
+}
+
+.sidebar-link {
+  border: 1px solid transparent;
+  transition: all .3s ease;
+}
+
+.sidebar-link:hover {
+  transform: translateX(-4px);
+}
+
+.sidebar-link.active {
+  background: linear-gradient(
+    110deg,
+    rgba(233,166,220,.18),
+    rgba(193,139,208,.08)
+  );
+  border-color: rgba(233,166,220,.24);
+  box-shadow: 0 5px 22px rgba(193,139,208,.08);
+}
+
+.panel,
+.output {
+  background: linear-gradient(
+    145deg,
+    rgba(34,28,45,.96),
+    rgba(23,19,31,.98)
+  );
+  border: 1px solid rgba(225,190,240,.13);
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.22);
+}
+
+.panel,
+.output,
+.idea,
+.saved {
+  transition: all .3s ease;
+}
+
+.idea {
+  background: linear-gradient(
+    145deg,
+    rgba(42,32,54,.95),
+    rgba(25,21,34,.98)
+  );
+  border: 1px solid rgba(225,190,240,.12);
+  border-radius: 21px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+
+.idea:hover {
+  border-color: rgba(233,166,220,.4);
+  box-shadow: 0 16px 40px rgba(193,139,208,.09);
+  transform: translateY(-3px);
+}
+
+.primary {
+  background: linear-gradient(120deg, #edb8df, #bb91d7);
+  box-shadow: 0 8px 28px rgba(193,139,208,.22);
+  border-radius: 15px;
+}
+
+.secondary {
+  border-radius: 14px;
+  transition: all .25s ease;
+}
+
+.field input,
+.field textarea,
+.field select {
+  border-radius: 15px;
+  background: rgba(12,10,18,.55);
+  border-color: rgba(225,190,240,.13);
+  transition: all .25s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #c18bd0;
+  box-shadow: 0 0 0 4px rgba(193,139,208,.10);
+}
+
+.logo,
+.sidebar-brand span {
+  text-shadow: 0 0 25px rgba(233,166,220,.2);
+}
+
+.nav {
+  border-radius: 20px;
+  backdrop-filter: blur(22px);
+}
+
+.saved {
+  border-radius: 19px;
+}
+
+::selection {
+  background: rgba(193,139,208,.35);
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    border-radius: 20px;
+  }
+
+  .sidebar-nav {
+    gap: 7px;
+  }
+
+  .sidebar-link {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  .panel,
+  .output {
+    border-radius: 20px;
+  }
+}
