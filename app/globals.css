@@ -1681,3 +1681,67 @@ html[data-theme="light"] .idea {
     width: 100%;
   }
 }
+/* =================================
+   DOROVA — MOBILE HEADER FIX
+   Main navigation only
+================================= */
+
+@media (max-width: 640px) {
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .nav > .logo {
+    font-size: 25px;
+    flex-shrink: 0;
+  }
+
+  .nav-right {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-right .theme-switch {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .nav-right .theme-switch button {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-right .navtag {
+    display: none;
+  }
+
+  .nav-right > .auth {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-right > .auth button {
+    flex: 1;
+    max-width: 180px;
+    min-height: 42px;
+  }
+}
