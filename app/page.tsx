@@ -318,10 +318,7 @@ async function saveIdea(idea: Idea) {
     
       <header className="nav">
         <div className="logo">DORO<b>VA</b></div>
-        <div className="nav-right">
-         
   
-    
          <div className="navtag">CREATIVE IDEA STUDIO ✦</div>
         
           {isSupabaseConfigured ? (
