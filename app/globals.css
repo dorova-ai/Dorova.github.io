@@ -829,3 +829,94 @@ a {
     transition-duration: .01ms !important;
   }
 }
+/* DOROVA COMPLETE THEME OVERRIDE */
+
+:root {
+  --sidebar-bg: rgba(21,18,27,.94);
+  --input-bg: #0c0a10;
+  --card-bg: #191520;
+  --nav-bg: rgba(24,20,31,.78);
+}
+
+html[data-theme="light"] {
+  --sidebar-bg: rgba(255,255,255,.96);
+  --input-bg: #ffffff;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(255,255,255,.92);
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] {
+    --sidebar-bg: rgba(255,255,255,.96);
+    --input-bg: #ffffff;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255,255,255,.92);
+  }
+}
+
+html[data-theme="light"] body,
+html[data-theme="system"] body {
+  background: var(--bg);
+}
+
+html[data-theme="light"] .nav,
+html[data-theme="system"] .nav {
+  background: var(--nav-bg);
+}
+
+html[data-theme="light"] .panel,
+html[data-theme="light"] .output,
+html[data-theme="light"] .saved,
+html[data-theme="system"] .panel,
+html[data-theme="system"] .output,
+html[data-theme="system"] .saved {
+  background: var(--panel);
+  color: var(--text);
+}
+
+html[data-theme="light"] .field input,
+html[data-theme="light"] .field textarea,
+html[data-theme="light"] .field select,
+html[data-theme="system"] .field input,
+html[data-theme="system"] .field textarea,
+html[data-theme="system"] .field select {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] .idea,
+html[data-theme="system"] .idea {
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+html[data-theme="light"] .sidebar,
+html[data-theme="system"] .sidebar {
+  background: var(--sidebar-bg);
+}
+
+html[data-theme="light"] .auth-overlay,
+html[data-theme="system"] .auth-overlay {
+  background: rgba(30,20,40,.35);
+}
+
+html[data-theme="light"] .auth-modal,
+html[data-theme="system"] .auth-modal {
+  background: #fff;
+}
+
+html[data-theme="light"] .auth-modal input,
+html[data-theme="system"] .auth-modal input {
+  background: #fff;
+  color: var(--text);
+}
+
+html[data-theme="light"] .primary,
+html[data-theme="system"] .primary {
+  color: #292331;
+}
+
+html[data-theme="light"] .theme-switch button.active,
+html[data-theme="system"] .theme-switch button.active {
+  color: #292331;
+}
