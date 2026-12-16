@@ -172,13 +172,13 @@ useEffect(() => {
         });
 
     if (result.error) {
-      setAuthMessage(result.error.message);
-    } else {
-      setAuthMessage(
-        mode === "signup"
-          ? "ثبت‌نام انجام شد! ایمیلت را برای تأیید بررسی کن."
-          : "با موفقیت وارد شدی."
-      );
+  setAuthMessage(result.error.message);
+} else if (mode === "signin") {
+  setAuthModal(null);
+  setAuthMessage("");
+  setMessage("با موفقیت وارد DOROVA شدی.");
+} else {
+  setAuthMessage("ثبت‌نام انجام شد! ایمیلت را برای تأیید بررسی کن.");
     }
   } catch {
     setAuthMessage("خطایی رخ داد. دوباره تلاش کن.");
