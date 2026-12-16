@@ -140,34 +140,30 @@ useEffect(() => {
   const update = (key: keyof Inputs, value: string | number) => setInputs(prev => ({ ...prev, [key]: value }));
 
   async function loadSaved() {
-    if (!supabase) return;
-    const { data, error } = await supabase.from("saved_ideas").select("id, title, payload, created_at").order("created_at", { ascending: false }).limit(30);
-    if (error) { setMessage("دریافت ایده‌های ذخیره‌شده انجام نشد: " + error.message); return; }
-    setSaved(data ?? []);
-  }
+  if (!supabase) return;
 
-  async function handleAuth(mode: "signin" | "signup") {
-  if (!supabase) {
-    setAuthMessage("اتصال به سرور برقرار نیست.");
+  const { data: { user }, error: userError } =
+    await supabase.auth.getUser();
+
+  if (userError || !user) {
+    setSaved([]);
     return;
   }
 
-  if (!email.trim() || password.length < 8) {
-    setAuthMessage("ایمیل و رمز عبور حداقل ۸ کاراکتری را وارد کن.");
+  const { data, error } = await supabase
+    .from("saved_ideas")
+    .select("id, title, payload, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (error) {
+    setMessage("دریافت ایده‌های ذخیره‌شده انجام نشد: " + error.message);
     return;
   }
 
-  setAuthBusy(true);
-  setAuthMessage("");
-
-  try {
-    const result = mode === "signup"
-      ? await supabase.auth.signUp({
-          email: email.trim(),
-          password
-        })
-      : await supabase.auth.signInWithPassword({
-          email: email.trim(),
+  setSaved(data ?? []);
+  }
           password
         });
 
